@@ -1,1 +1,1 @@
-Do Not Edit This Wiki Manually Here Edit the Docs Folder
+Wiki
