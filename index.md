@@ -1,4 +1,8 @@
-## Modpack Directory Layout
+# Modpack Layout
+
+***
+
+## Directory Layout
 
 ```bash
 packs/
