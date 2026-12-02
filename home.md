@@ -35,7 +35,7 @@ mods:
 generators:
     # {Required}
     # Current Supported Values
-    # customemc, tekkitrestrict, essentials
+    # customemc, tekkitrestrict, essentials, projecte_old, projecte
     - customemc
     - tekkitrestrict
     - essentials
@@ -43,93 +43,38 @@ generators:
 
 # Reference
 
-## Name (Required)
+*   name (Required): Human-readable display name for the modpack.
 
-```yaml
-name: Example
-#Human-readable name for config pack {Required}
-```
+*   modpack\_id (Required): Identifier used for directory lookup and output paths; use lowercase letters, numbers, and underscores without spaces.
 
-## modpack\_id (Required)
+*   modpack\_version (Required): Version string used in output paths (output/\<modpack\_id>/\<modpack\_version>/...).
 
-```yaml
-modpack_id: example
-#Config Pack ID {Required}
-#No Spaces or Special Characters
-```
+*   game\_version (Required): Minecraft version string (for example, 1.2.5, 1.12.2, or 1.20.1).
 
-## modpack\_version (Required)
+## era (Required): Selects the item parser class for the pack:
 
-```yaml
-modpack_version: 1.0.0
-#Set the version of the modpack
-```
+*   ee2: Equivalent Exchange 2 era (ItemEE2, including custom\_emc\_extras)(1.2.5).
 
-## game\_version (Required)
+*   projecte\_old: Pre-flattening ProjectE era (ItemPreFlattening)(1.7.10-1.9).
 
-```yaml
-game_version: 1.2.5
-#The Game Version
-```
+*   projecte: Modern ProjectE era (ItemModern)(1.10 and above).
 
-## era
+## mods (Required): Map of mod keys to mod definitions:
 
-Valid eras are
+*   configs (Required): List of .yml file paths relative to modpacks/\<modpack\_id>/ (without the .yml extension).
 
-*   ee2 (1.1 - 1.2.5) (requires Customemc mod found in [mods](/mods))
-*   projecte\_old (1.7.10 - 1.12.2)
-*   projecte (1.13 and above)
+*   name: Display name for logging and output headers (falls back to the mod key if omitted).
 
-```yaml
-era: ee2
-```
+*   version: Mod version string.
 
-## mods (Required)
+## generators (Required): List of generator names to run for the pack:
 
-A listing of all the mods in the modpack
+*   customemc: Writes customemc/CustomEMC.cfg.
 
-### Mod Entry
+*   tekkitrestrict: Writes tekkitrestrict/ModModifications.yml.
 
-```yaml
-mods:
-    #Mod Entry
-    minecraft:
-        #Mod EMC file names without .yml extension
-        configs:
-            - minecraft/items
-            - minecraft/blocks
-            - minecraft/armor
-            - minecraft/tools
-        #Name {Required}
-        name: Minecraft
-        #Version {Optional}
-        version: 1.2.5
-    #...
-```
+*   essentials: Writes essentials/worth.yml and essentials/items.csv.
 
-## Generators
+*   projecte\_old: Writes projecte/custom\_emc.cfg.
 
-Generators create the various emc configs
-
-EE2 Only:
-
-*   customemc
-*   tekkitrestrict
-
-Non Specific:
-
-*   essentials
-
-Projecte Only:
-
-*   projecte\_old (1.7.10 - 1.9)
-*   projecte (1.10 and above)
-
-```yaml
-    generators:
-        - customemc
-        - tekkitrestrict
-        - essentials
-        - projecte_old
-        - projecte
-```
+*   projecte: Writes projecte/custom\_emc.json (includes meta for game\_version from 1.10 up to 1.12.2, and mod:item for versions above 1.13).
